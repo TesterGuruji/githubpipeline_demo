@@ -63,7 +63,7 @@ jobs:
           mkdir -p results
 
           jmeter -n \
-            -t scripts/demo-test.jmx \
+            -t scripts/S01_AddBook_bookStoreapp-HTTPScriptRecorder.jmx \
             -l results/results.jtl \
             -e \
             -o results/html-report

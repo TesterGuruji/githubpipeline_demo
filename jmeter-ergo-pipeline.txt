@@ -1,44 +1,91 @@
-name: JMeter Performance Test
+
+name: JMeter AI Performance Testing Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
   workflow_dispatch:
 
 jobs:
-  performance-test:
+  jmeter-ai-analysis:
+
+    name: JMeter + Amazon Ergo Analysis
     runs-on: ubuntu-latest
 
     steps:
+
+      # STEP 1: Checkout Repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # STEP 2: Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      # STEP 3: Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # STEP 4: Install JMeter
       - name: Install JMeter
         run: |
           JMETER_VERSION=5.6.3
+
           wget https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz
+
           tar -xzf apache-jmeter-${JMETER_VERSION}.tgz
+
           echo "$GITHUB_WORKSPACE/apache-jmeter-${JMETER_VERSION}/bin" >> $GITHUB_PATH
 
-      - name: Run JMeter Test
+          jmeter --version
+
+      # STEP 5: Install Python Dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      # STEP 6: Configure AWS Credentials
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      # STEP 7: Run JMeter Performance Test
+      - name: Run JMeter Performance Test
         run: |
           mkdir -p results
+
           jmeter -n \
-            -t scripts/S01_AddBook_bookStoreapp-HTTPScriptRecorder.jmx \
+            -t scripts/demo-test.jmx \
             -l results/results.jtl \
             -e \
             -o results/html-report
 
-      - name: Upload JMeter Results
+      # STEP 8: Analyze Results Using Amazon Ergo
+      - name: AI Performance Analysis - Amazon Ergo
+        run: |
+          python ergo_cli.py \
+            --input results/results.jtl \
+            --output results/ergo-performance-report.md \
+            --sla-p95 1000 \
+            --sla-error 1.0
+
+      # STEP 9: Upload JMeter + AI Reports
+      - name: Upload Performance Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: jmeter-test-results
+          name: jmeter-ai-performance-reports
           path: results/
+          if-no-files-found: warn
+          retention-days: 15

@@ -25,7 +25,7 @@
         </collectionProp>
       </Arguments>
       <hashTree/>
-      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
         <stringProp name="HTTPSampler.domain">www.demoqa.com</stringProp>
         <stringProp name="HTTPSampler.protocol">https</stringProp>
         <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
@@ -34,7 +34,7 @@
         <stringProp name="HTTPSampler.implementation"></stringProp>
       </ConfigTestElement>
       <hashTree/>
-      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP CookieManager" enabled="true">
+      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP CookieManager">
         <collectionProp name="CookieManager.cookies">
           <elementProp name="_pubcid" elementType="Cookie" testname="_pubcid">
             <stringProp name="Cookie.value">3458b52f-1a6b-47f5-843a-9c87f51f7645</stringProp>
@@ -174,7 +174,7 @@
         <stringProp name="shareMode">shareMode.all</stringProp>
       </CSVDataSet>
       <hashTree/>
-      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Credentials - Test Data" enabled="true">
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Credentials - Test Data">
         <stringProp name="filename">../testdata/creds.csv</stringProp>
         <stringProp name="fileEncoding"></stringProp>
         <stringProp name="variableNames">p_username,p_password</stringProp>
@@ -198,7 +198,7 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <RecordingController guiclass="RecordController" testclass="RecordingController" testname="AddBook Scenario" enabled="true"/>
+        <RecordingController guiclass="RecordController" testclass="RecordingController" testname="AddBook Scenario"/>
         <hashTree>
           <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="S01_AddBook_T01_LaunchURL" enabled="true">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
@@ -894,7 +894,7 @@
             </hashTree>
           </hashTree>
         </hashTree>
-        <RecordingController guiclass="RecordController" testclass="RecordingController" testname="Delete Book Scenario" enabled="true"/>
+        <RecordingController guiclass="RecordController" testclass="RecordingController" testname="Delete Book Scenario"/>
         <hashTree>
           <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="S01_DeleteBook_T01_Launch" enabled="true">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
@@ -1419,7 +1419,7 @@
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
         <boolProp name="ResultCollector.error_logging">false</boolProp>
         <objProp>
           <name>saveConfig</name>
